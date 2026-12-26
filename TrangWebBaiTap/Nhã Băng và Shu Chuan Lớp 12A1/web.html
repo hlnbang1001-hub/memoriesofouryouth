@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories Of Our Youth ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: #715c79;
+    background: linear-gradient(135deg, #fff0f6, #edf6ff, #f5edff);
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flower {
+    position: absolute;
+    top: -40px;
+    color: #e9a8c7;
+    opacity: .65;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* GENERAL */
+
+section {
+    position: relative;
+    z-index: 2;
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.section-label {
+    color: #b18bbd;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Fredoka', cursive;
+    font-size: clamp(34px, 6vw, 53px);
+    color: #d58eae;
+    text-shadow: 2px 3px white;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #9b83a7;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.hero-small {
+    letter-spacing: 5px;
+    color: #b18dbb;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Fredoka', cursive;
+    font-size: clamp(42px, 8vw, 78px);
+    color: #d98eaf;
+    text-shadow: 3px 4px white;
+    margin: 15px 0;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.9;
+    color: #9c83a8;
+    font-size: 16px;
+}
+
+.hero-decoration {
+    font-size: 28px;
+    margin-top: 25px;
+    color: #e6a4c5;
+}
+
+/* LETTER INTRO */
+
+.letter-section {
+    padding-top: 65px;
+    padding-bottom: 100px;
+}
+
+.letter-card {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 35px 30px;
+    background: rgba(255,255,255,.78);
+    border: 1px solid #f3d6e6;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #b99bbd22;
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-card::before {
+    content: "♡";
+    position: absolute;
+    right: 20px;
+    top: 8px;
+    font-size: 60px;
+    color: #f7dce9;
+    opacity: .7;
+}
+
+.letter-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.letter-heading {
+    font-family: 'Fredoka', cursive;
+    font-size: 27px;
+    color: #d28eae;
+    margin-bottom: 15px;
+}
+
+.letter-preview {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #8f7b98;
+    margin-bottom: 22px;
+}
+
+.soft-button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 25px;
+    background: linear-gradient(120deg, #f4c8dc, #d9d2f5);
+    color: #795e82;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #c4a3c533;
+    transition: .3s;
+}
+
+.soft-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #c4a3c555;
+}
+
+.full-letter {
+    display: none;
+    margin-top: 25px;
+    text-align: left;
+    line-height: 2;
+    color: #806d89;
+    font-size: 15px;
+    animation: fadeIn .8s ease;
+    white-space: pre-line;
+}
+
+.full-letter.show {
+    display: block;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 20px;
+    color: #d18eae;
+    font-weight: 700;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PHOTO ALBUM */
+
+.album-section {
+    padding-top: 80px;
+}
+
+.photo-area {
+    width: min(90vw, 540px);
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 30px auto 0;
+}
+
+.photo-pile {
+    position: relative;
+    width: 260px;
+    height: 330px;
+    cursor: pointer;
+    transition: transform .4s ease;
+}
+
+.photo-pile:hover {
+    transform: scale(1.04);
+}
+
+.pile-photo {
+    position: absolute;
+    width: 230px;
+    height: 295px;
+    left: 15px;
+    top: 15px;
+    padding: 9px 9px 35px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px #9e7eaa35;
+    object-fit: cover;
+}
+
+.pile-photo:nth-child(1) {
+    transform: rotate(-12deg) translate(-12px, 5px);
+}
+
+.pile-photo:nth-child(2) {
+    transform: rotate(9deg) translate(12px, -3px);
+}
+
+.pile-photo:nth-child(3) {
+    transform: rotate(-5deg) translate(-5px, -5px);
+}
+
+.pile-photo:nth-child(4) {
+    transform: rotate(5deg) translate(6px, 4px);
+}
+
+.pile-label {
+    position: absolute;
+    bottom: -35px;
+    left: 0;
+    right: 0;
+    font-size: 16px;
+    color: #a47eae;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* PHOTO VIEWER */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(63, 47, 72, .90);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease, visibility .5s ease;
+}
+
+.viewer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.viewer-content {
+    width: min(90vw, 620px);
+    text-align: center;
+    position: relative;
+}
+
+.slide-frame {
+    width: 100%;
+    height: min(65vh, 620px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 12px 12px 45px;
+    border-radius: 12px;
+    box-shadow: 0 15px 60px #0005;
+}
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity .55s ease, transform .55s ease;
+}
+
+.slide-image.fade-out {
+    opacity: 0;
+    transform: scale(.97);
+}
+
+.caption {
+    color: white;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.counter {
+    color: #f8d9ed;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.nav {
+    position: absolute;
+    top: 43%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #b77fa8;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #0003;
+}
+
+.nav:hover {
+    background: #f8cfe2;
+}
+
+.prev { left: -65px; }
+.next { right: -65px; }
+
+.close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* MESSAGE SECTION */
+
+.messages-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.message-grid {
+    width: min(100%, 900px);
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.message-card {
+    background: rgba(255,255,255,.78);
+    border: 1px solid #f1dce9;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 25px #b99bbd18;
+    transition: .3s;
+}
+
+.message-card:hover {
+    transform: translateY(-5px);
+}
+
+.message-symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.message-card h3 {
+    font-family: 'Fredoka', cursive;
+    color: #ce91b0;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.message-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #8f7b98;
+}
+
+/* FINAL MESSAGE */
+
+.final-section {
+    padding: 90px 20px 120px;
+}
+
+.final-card {
+    max-width: 700px;
+    margin: 30px auto 0;
+    padding: 45px 30px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid #f0d9e8;
+    box-shadow: 0 12px 35px #b99bbd22;
+}
+
+.final-card h2 {
+    font-family: 'Fredoka', cursive;
+    font-size: 34px;
+    color: #d58eae;
+    margin-bottom: 18px;
+}
+
+.final-card p {
+    font-size: 15px;
+    line-height: 2;
+    color: #8f7b98;
+}
+
+.final-heart {
+    margin-top: 25px;
+    font-size: 28px;
+    color: #e7a5c5;
+}
+
+.footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px 15px;
+    color: #ac91b5;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* MUSIC */
+
+.music-control {
+    position: fixed;
+    z-index: 30;
+    right: 20px;
+    bottom: 20px;
+    background: white;
+    border: 2px solid #f4c7dc;
+    border-radius: 30px;
+    padding: 10px 18px;
+    color: #b4779c;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #b78da833;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    section {
+        padding: 65px 18px;
+    }
+
+    .message-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-area {
+        height: 370px;
+    }
+
+    .photo-pile {
+        transform: scale(.88);
+    }
+
+    .prev { left: -12px; }
+    .next { right: -12px; }
+
+    .nav {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .viewer-content {
+        width: 88vw;
+    }
+
+    .slide-frame {
+        height: 58vh;
+    }
+
+    .letter-card {
+        padding: 28px 20px;
+    }
+	
+
+/* DREAMY GUESTBOOK */
+
+.guestbook-section {
+    padding: 100px 20px 120px;
+    text-align: center;
+
+    background-image: url("./guestbook-bg.jpg") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+
+    min-height: 650px;
+}
+
+.guestbook {
+    position: relative;
+    width: min(100%, 720px);
+    margin: 40px auto 0;
+    padding: 55px 60px;
+
+    background-image:
+    linear-gradient(
+        rgba(255, 248, 252, 0.48),
+        rgba(255, 248, 252, 0.48)
+    ),
+    url("./guestbook-bg.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 32px;
+
+    box-shadow:
+        0 15px 45px rgba(145, 105, 130, 0.18),
+        inset 0 0 25px rgba(255, 255, 255, 0.5);
+
+    overflow: hidden;
+}
+
+/* Hoa và ánh sao trang trí */
+.guestbook::before {
+    content: "✿";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: #e9aeca;
+    font-size: 48px;
+    opacity: 0.7;
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.guestbook::after {
+    content: "✧";
+    position: absolute;
+    bottom: 10px;
+    left: 25px;
+    color: #d6b9e9;
+    font-size: 45px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.guestbook-decoration {
+    margin-bottom: 20px;
+    color: #d99cbd;
+    font-size: 25px;
+    letter-spacing: 12px;
+}
+
+.guestbook-intro {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    color: #957b91;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Chỉ còn ô viết lời nhắn */
+#messageForm {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    position: relative;
+    z-index: 2;
+}
+
+#messageForm textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 190px;
+    padding: 22px 24px;
+
+    border: 1.5px solid #edc9dc;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.86);
+    color: #806b83;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+
+    outline: none;
+    resize: vertical;
+
+    box-shadow: 0 7px 20px rgba(190, 145, 180, 0.12);
+    transition: 0.3s ease;
+}
+
+#messageForm textarea::placeholder {
+    color: #c2a3b8;
+}
+
+#messageForm textarea:focus {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #d99cbd;
+    box-shadow: 0 0 0 5px rgba(238, 195, 218, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Nút gửi lời nhắn */
+#messageForm button {
+    min-width: 190px;
+    padding: 15px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    background: linear-gradient(120deg, #efbfd6, #d9c9ef);
+    color: #795d7d;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(190, 145, 180, 0.2);
+    transition: 0.3s ease;
+}
+
+#messageForm button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(190, 145, 180, 0.3);
+}
+
+.message-note {
+    margin-top: 24px;
+    color: #a88ba7;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* Những lời nhắn đã gửi */
+.message-list {
+    position: relative;
+    z-index: 2;
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 1px dashed #e8cddd;
+    text-align: left;
+}
+
+.message-list h3 {
+    margin-bottom: 22px;
+    color: #c987a9;
+    text-align: center;
+    font-family: 'Fredoka', cursive;
+    font-size: 25px;
+}
+
+.sent-message {
+    margin-top: 15px;
+    padding: 18px 22px;
+    background: rgba(255, 250, 253, 0.9);
+    border: 1px solid #f0dce9;
+    border-left: 5px solid #e6b3ce;
+    border-radius: 16px;
+    box-shadow: 0 5px 14px rgba(190, 145, 180, 0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+.sent-message p {
+    color: #806d89;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .guestbook-section {
+        padding: 70px 15px;
+        background-attachment: scroll;
+    }
+
+    .guestbook {
+        padding: 42px 20px;
+        border-radius: 25px;
+    }
+
+    #messageForm textarea {
+        min-height: 160px;
+        font-size: 14px;
+        padding: 17px;
+    }
+
+    #messageForm button {
+        width: 100%;
+    }
+}
+}
+/* GUESTBOOK BACKGROUND FIX */
+
+.guestbook-section {
+    background-image:
+        linear-gradient(
+            rgba(255, 245, 250, 0.25),
+            rgba(255, 245, 250, 0.25)
+        ),
+        url("./guestbook-bg.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+}
+
+.guestbook {
+    background: rgba(255, 250, 253, 0.65) !important;
+}
+/* MAKE GUESTBOOK TEXT CLEARER */
+
+/* Dòng chữ ngay dưới tiêu đề */
+.guestbook-section .section-description {
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    margin: 20px auto 30px;
+    padding: 12px 24px;
+
+    color: #76536f;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    background: rgba(255, 250, 253, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+
+    text-shadow: none;
+    box-shadow: 0 5px 18px rgba(120, 75, 110, 0.12);
+}
+
+/* Đoạn giới thiệu bên trong khung */
+.guestbook-intro {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding: 15px 20px;
+
+    color: #755c78;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 2;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 18px;
+    text-shadow: none;
+}
+
+/* Dòng chữ trang trí phía trên */
+.guestbook-decoration {
+    color: #bd79a0;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-small">A LITTLE BOX OF MEMORIES</div>
+
+    <h1>Memories Of Our Youth</h1>
+
+    <p>
+        Có những khoảnh khắc tưởng chừng rất đỗi bình thường,
+        nhưng khi nhìn lại, chúng lại trở thành những điều đáng nhớ nhất.
+    </p>
+
+    <div class="hero-decoration">✿ ♡ ✿</div>
+
+</section>
+
+<!-- OPENING LETTER -->
+
+<section class="letter-section" id="letter">
+
+    <div class="section-label">A LETTER FOR YOU</div>
+
+    <h2 class="section-title">A Little Letter </h2>
+
+    <p class="section-description">
+        Trước khi cùng nhau nhìn lại những kỷ niệm, có vài
+		điều hai đứa tui muốn gửi đến chúng ta.
+    </p>
+
+    <div class="letter-card">
+
+        <div class="letter-icon">💌</div>
+
+        <h3 class="letter-heading">To All Of Us </h3>
+
+        <p class="letter-preview">
+            Có lẽ sẽ thật khó để diễn tả hết những điều muốn nói
+            chỉ bằng vài dòng chữ. Nhưng hai đứa tui vẫn muốn dành một chút
+            thời gian để viết nên lá thư này...
+        </p>
+
+        <button class="soft-button" onclick="toggleLetter()">
+            Open The Letter ♡
+        </button>
+
+        <div class="full-letter" id="fullLetter">
+
+            Gửi cho chúng ta của quá khứ, hiện tại và tương lai.
+
+            Không biết bắt đầu từ đâu, nhưng hai đứa tui thật sự muốn cảm ơn
+            vì đã xuất hiện và trở thành một phần trong những năm tháng
+            thanh xuân này.
+
+            Có thể chúng ta đã cùng nhau trải qua rất nhiều chuyện:
+            những ngày vui vẻ, những lần cười không ngừng,
+            những câu chuyện nhỏ nhặt và cả những khoảnh khắc
+            mà sau này có lẽ sẽ chẳng thể tìm lại.
+
+            Thời gian trôi nhanh thật đấy.
+            Mới ngày nào còn là những người xa lạ,
+            vậy mà giờ đây đã có với nhau biết bao nhiêu kỷ niệm.
+
+            Hai đứa tui không biết tương lai sẽ đưa mỗi người đến đâu,
+            nhưng hy vọng rằng khi nhìn lại những bức ảnh này,
+            chúng ta vẫn có thể mỉm cười vì đã từng có một khoảng thời gian
+            đẹp đẽ như thế.
+
+            Cảm ơn vì tất cả.
+
+            <div class="signature">
+                With love, ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ALBUM -->
+
+<section class="album-section" id="album">
+
+    <div class="section-label">OUR LITTLE MEMORIES</div>
+
+    <h2 class="section-title">The Photo Album</h2>
+
+    <p class="section-description">
+        30 bức ảnh, 30 khoảnh khắc và vô vàn điều đáng nhớ.
+        <br>
+        Nhấn vào chồng ảnh để bắt đầu nhé!
+    </p>
+
+    <div class="photo-area">
+
+        <div class="photo-pile" onclick="openViewer()">
+
+            <img class="pile-photo" src="images/01.jpg" alt="Kỷ niệm 1">
+            <img class="pile-photo" src="images/02.jpg" alt="Kỷ niệm 2">
+            <img class="pile-photo" src="images/03.jpg" alt="Kỷ niệm 3">
+            <img class="pile-photo" src="images/04.jpg" alt="Kỷ niệm 4">
+
+            <div class="pile-label">
+                click to open our memories ✿
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PHOTO VIEWER -->
+
+<div class="viewer" id="viewer">
+
+    <div class="viewer-content">
+
+        <button class="close" onclick="closeViewer()">×</button>
+
+        <button class="nav prev" onclick="changePhoto(-1)">‹</button>
+
+        <div class="slide-frame">
+
+            <img
+                id="slideImage"
+                class="slide-image"
+                src="images/01.jpg"
+                alt="Ảnh kỷ niệm"
+            >
+
+        </div>
+
+        <button class="nav next" onclick="changePhoto(1)">›</button>
+
+        <div class="caption" id="caption">
+            A beautiful memory ♡
+        </div>
+
+        <div class="counter" id="counter">
+            01 / 30
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MESSAGES -->
+
+<section class="messages-section">
+
+    <div class="section-label">SOME WORDS FOR YOU</div>
+
+    <h2 class="section-title">A Few Words For Us </h2>
+
+    <p class="section-description">
+        Có những điều không phải lúc nào cũng nói thành lời,
+        nên hai đứa tui đã đặt chúng ở đây.
+    </p>
+
+    <div class="message-grid">
+
+        <div class="message-card">
+
+            <div class="message-symbol">🌷</div>
+
+            <h3>Thank you for being here with us </h3>
+
+            <p>
+                Cảm ơn vì đã trở thành một phần trong thanh xuân của nhau.
+                Cảm ơn những lần sẻ chia, những câu chuyện và cả những
+                điều giản dị đã làm nên một khoảng thời gian thật đặc biệt.
+            </p>
+
+        </div>
+
+        <div class="message-card">
+
+            <div class="message-symbol">☁️</div>
+
+            <h3>Here's to us always being happy </h3>
+
+            <p>
+                Hy vọng rằng dù sau này có gặp phải những ngày không như ý,
+                chúng ta vẫn sẽ đủ mạnh mẽ để bước tiếp và luôn tìm thấy
+                những điều nhỏ bé khiến bản thân hạnh phúc.
+            </p>
+
+        </div>
+
+        <div class="message-card">
+
+            <div class="message-symbol">🦋</div>
+
+            <h3>Never forget our youth </h3>
+
+            <p>
+                Mong rằng khi thời gian trôi qua, chúng ta sẽ không quên
+                những ngày tháng đã từng cùng nhau trưởng thành,
+                những tiếng cười và cả những khoảnh khắc rất đỗi bình thường.
+            </p>
+
+        </div>
+
+        <div class="message-card">
+
+            <div class="message-symbol">⭐</div>
+
+            <h3>All the best to us </h3>
+
+            <p>
+                Chúc cho chúng ta luôn tự tin với con đường mình chọn,
+                gặp được những người chân thành và có thật nhiều
+                cơ hội để thực hiện những điều bản thân mong muốn. và chúc cho 
+				chúng ta những điều tốt đẹp nhất.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LEAVE A MESSAGE -->
+
+<section class="guestbook-section" id="guestbook">
+
+    <div class="section-label">A MESSAGE FOR US</div>
+
+    <h2 class="section-title">Leave a Little Message</h2>
+
+    <p class="section-description">
+        Một vài dòng nhỏ, lưu giữ thêm một kỷ niệm đẹp ♡
+    </p>
+
+    <div class="guestbook">
+
+        <div class="guestbook-decoration">
+            ✿ ✧ ♡ ✧ ✿
+        </div>
+
+        <div class="guestbook-intro">
+            Nếu có điều gì muốn gửi lại,
+            hãy viết vào đây nhé.
+            Những lời nhắn nhỏ sẽ làm cuốn album
+            này trở nên đặc biệt hơn ♡
+        </div>
+
+        <form id="messageForm">
+
+            <textarea
+                id="senderMessage"
+                placeholder="♡  Viết lời nhắn của bạn tại đây...&#10;&#10;Gửi một chút yêu thương, một lời chúc hoặc một kỷ niệm nhé..."
+                maxlength="500"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Gửi lời nhắn ♡
+            </button>
+
+        </form>
+
+        <p class="message-note">
+            made with love · thank you for being here
+        </p>
+
+        <div class="message-list" id="messageList">
+            <h3>Our Little Guestbook ♡</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="final-section">
+
+    <div class="section-label">UNTIL WE MEET AGAIN</div>
+
+    <div class="final-card">
+
+        <h2>Our Youth, Our Memories ♡</h2>
+
+        <p>
+            Thanh xuân không phải là quãng thời gian dài nhất,
+            nhưng có lẽ là một trong những khoảng thời gian
+            khiến chúng ta nhớ về nhiều nhất.
+
+            <br><br>
+
+            Cảm ơn vì đã cùng nhau tạo nên những kỷ niệm này.
+            Mong rằng sau này, dù mỗi người có một hành trình riêng,
+            chúng ta vẫn sẽ nhớ rằng đã từng có một thời
+            thật đẹp như thế.
+
+            <br><br>
+
+            Những bức ảnh có thể cũ đi, thời gian có thể trôi qua,
+            nhưng hy vọng những ký ức này sẽ luôn là một phần
+            thật đẹp trong lòng mỗi người.
+        </p>
+
+        <div class="final-heart">
+            Made with love, for all of us. ♡
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    MEMORIES OF OUR YOUTH · FOREVER IN OUR HEARTS
+	by RumiPurin.
+</footer>
+
+<!-- MUSIC -->
+<audio id="backgroundMusic"
+       src="music/music.mp3"
+       loop>
+</audio>
+
+<button class="music-control" id="musicButton">
+    ♫ Click to Play
+</button>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+    // ==========================================
+    // 1. THÔNG TIN ĐÃ ĐIỀN SẴN CỦA BẠN
+    // ==========================================
+    const CLOUDINARY_CLOUD_NAME = "ujoimpxs";
+    const CLOUDINARY_UPLOAD_PRESET = "album7";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAHpyw_vsuWaAQIWTVJi5jI73ae3EcUrA",
+        authDomain: "memoriesofouryouth7.firebaseapp.com",
+        projectId: "memoriesofouryouth7",
+        storageBucket: "memoriesofouryouth7.firebasestorage.app",
+        messagingSenderId: "640498594219",
+        appId: "1:640498594219:web:8cb96d69fbdb5b71e762ee",
+        measurementId: "G-JNY609JKP1"
+    };
+
+    // Khởi tạo Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // 2. HIỆU ỨNG HOA RƠI & MỞ THƯ & NHẠC
+    // ==========================================
+    const background = document.getElementById("background");
+    for (let i = 0; i < 28; i++) {
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = ["✿", "❀", "✾", "♡"][i % 4];
+        flower.style.left = Math.random() * 100 + "%";
+        flower.style.animationDuration = (7 + Math.random() * 10) + "s";
+        flower.style.animationDelay = (Math.random() * 10) + "s";
+        flower.style.fontSize = (14 + Math.random() * 18) + "px";
+        background.appendChild(flower);
+    }
+
+    window.toggleLetter = function() {
+        const letter = document.getElementById("fullLetter");
+        const button = document.querySelector(".letter-card .soft-button");
+        letter.classList.toggle("show");
+        button.textContent = letter.classList.contains("show") ? "Gấp lá thư lại ♡" : "Mở lá thư ♡";
+    };
+
+    const music = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicButton");
+    async function startMusic() {
+        try {
+            await music.play();
+            musicButton.textContent = "♫ Music On";
+        } catch (error) {
+            musicButton.textContent = "♫ Click to Play";
+        }
+    }
+    musicButton.addEventListener("click", () => {
+        if (music.paused) {
+            music.play().then(() => musicButton.textContent = "♫ Music On").catch(() => {});
+        } else {
+            music.pause();
+            musicButton.textContent = "♫ Music Off";
+        }
+    });
+    window.addEventListener("load", startMusic);
+
+    // ==========================================
+    // 3. ALBUM ẢNH ONLINE (GỐC + CLOUDINARY/FIRESTORE)
+    // ==========================================
+    const baseTotalPhotos = 30;
+    let uploadedPhotos = [];
+    let currentPhoto = 1;
+    let isChanging = false;
+
+    const viewer = document.getElementById("viewer");
+    const slideImage = document.getElementById("slideImage");
+    const counter = document.getElementById("counter");
+    const caption = document.getElementById("caption");
+    const uploadInput = document.getElementById("photoUploadInput");
+    const uploadCaptionInput = document.getElementById("photoCaptionInput");
+    const uploadNotice = document.getElementById("uploadNotice");
+
+    function getTotalPhotos() {
+        return baseTotalPhotos + uploadedPhotos.length;
+    }
+
+    function updateAlbumCountText() {
+        const desc = document.querySelector(".album-section .section-description");
+        if (desc) {
+            const total = getTotalPhotos();
+            desc.innerHTML = `${total} bức ảnh, ${total} khoảnh khắc và vô vàn điều đáng nhớ.<br>Nhấn vào chồng ảnh để bắt đầu nhé!`;
+        }
+    }
+
+    // Tải danh sách ảnh online từ Firestore
+    async function loadOnlinePhotos() {
+        try {
+            const q = query(collection(db, "photos"), orderBy("createdAt", "asc"));
+            const snapshot = await getDocs(q);
+            uploadedPhotos = snapshot.docs.map(doc => doc.data());
+            updateAlbumCountText();
+        } catch (err) {
+            console.error("Lỗi tải ảnh online:", err);
+        }
+    }
+
+    // Upload ảnh lên Cloudinary -> Lưu link vào Firestore
+    if (uploadInput) {
+        uploadInput.addEventListener("change", async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Ảnh hơi lớn (>5MB), bạn chọn ảnh nhẹ hơn một chút nhé! ♡");
+                uploadInput.value = "";
+                return;
+            }
+
+            uploadNotice.textContent = "Đang tải ảnh lên, đợi xíu nhé... ♡";
+
+            try {
+                // Bước A: Gửi ảnh lên Cloudinary
+                const formData = new FormData();
+                formData.append("file", file);
+                formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+                const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                    method: "POST",
+                    body: formData
+                });
+                const cloudData = await cloudRes.json();
+                if (!cloudData.secure_url) throw new Error("Upload Cloudinary thất bại");
+
+                // Bước B: Lưu link + caption vào Firestore
+                const customCaption = uploadCaptionInput.value.trim() || "A new memory added ♡";
+                await addDoc(collection(db, "photos"), {
+                    src: cloudData.secure_url,
+                    caption: customCaption,
+                    createdAt: serverTimestamp()
+                });
+
+                // Bước C: Cập nhật lại album
+                await loadOnlinePhotos();
+                uploadCaptionInput.value = "";
+                uploadInput.value = "";
+                uploadNotice.textContent = `Đã lưu ảnh online thành công! Album hiện có ${getTotalPhotos()} ảnh.`;
+            } catch (err) {
+                console.error(err);
+                uploadNotice.textContent = "Có lỗi khi tải ảnh, thử lại nhé!";
+                alert("Không tải ảnh lên được. Hãy kiểm tra lại Cloud Name / Upload Preset / Firebase Config!");
+            }
+        });
+    }
+
+    window.openViewer = function() {
+        currentPhoto = 1;
+        viewer.classList.add("active");
+        showPhoto();
+    };
+
+    window.closeViewer = function() {
+        viewer.classList.remove("active");
+    };
+
+    window.changePhoto = function(direction) {
+        if (isChanging) return;
+        const total = getTotalPhotos();
+        currentPhoto += direction;
+        if (currentPhoto > total) currentPhoto = 1;
+        if (currentPhoto < 1) currentPhoto = total;
+        showPhoto();
+    };
+
+    function showPhoto() {
+        isChanging = true;
+        const total = getTotalPhotos();
+        const number = String(currentPhoto).padStart(2, "0");
+
+        let imagePath = "";
+        let photoCaption = "";
+
+        if (currentPhoto <= baseTotalPhotos) {
+            imagePath = `images/${number}.jpg`;
+            photoCaption = `Memory ${number} ♡`;
+        } else {
+            const extraIndex = currentPhoto - baseTotalPhotos - 1;
+            imagePath = uploadedPhotos[extraIndex].src;
+            photoCaption = uploadedPhotos[extraIndex].caption;
+        }
+
+        slideImage.classList.add("fade-out");
+        const newImage = new Image();
+        newImage.onload = function() {
+            setTimeout(() => {
+                slideImage.src = newImage.src;
+                counter.textContent = `${number} / ${String(total).padStart(2, "0")}`;
+                caption.textContent = photoCaption;
+                slideImage.classList.remove("fade-out");
+                setTimeout(() => { isChanging = false; }, 550);
+            }, 300);
+        };
+        newImage.onerror = function() {
+            slideImage.classList.remove("fade-out");
+            isChanging = false;
+        };
+        newImage.src = imagePath;
+    }
+
+    document.addEventListener("keydown", (event) => {
+        if (!viewer.classList.contains("active")) return;
+        if (event.key === "ArrowRight") changePhoto(1);
+        if (event.key === "ArrowLeft") changePhoto(-1);
+        if (event.key === "Escape") closeViewer();
+    });
+
+    // ==========================================
+    // 4. GUESTBOOK ONLINE (LƯU LỜI NHẮN CHUNG)
+    // ==========================================
+    const messageForm = document.getElementById("messageForm");
+    const messageList = document.getElementById("messageList");
+
+    function renderMessage(text) {
+        const messageBox = document.createElement("div");
+        messageBox.className = "sent-message";
+        const messageText = document.createElement("p");
+        messageText.textContent = "♡ " + text;
+        messageBox.appendChild(messageText);
+        messageList.appendChild(messageBox);
+    }
+
+    async function loadOnlineMessages() {
+        if (!messageList) return;
+        try {
+            const q = query(collection(db, "messages"), orderBy("createdAt", "asc"));
+            const snapshot = await getDocs(q);
+            snapshot.docs.forEach(doc => renderMessage(doc.data().text));
+        } catch (err) {
+            console.error("Lỗi tải lời nhắn:", err);
+        }
+    }
+
+    if (messageForm && messageList) {
+        messageForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const message = document.getElementById("senderMessage").value.trim();
+            if (message === "") return;
+
+            try {
+                await addDoc(collection(db, "messages"), {
+                    text: message,
+                    createdAt: serverTimestamp()
+                });
+                renderMessage(message);
+                messageForm.reset();
+                alert("Cảm ơn bạn đã để lại lời nhắn! ♡");
+            } catch (err) {
+                alert("Gửi lời nhắn thất bại, bạn thử lại nhé!");
+            }
+        });
+    }
+
+    // Chạy ngay khi mở web
+    loadOnlinePhotos();
+    loadOnlineMessages();
+</script>
+
+</body>
+</html>
